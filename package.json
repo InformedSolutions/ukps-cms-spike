@@ -6,19 +6,25 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "next lint"
   },
   "dependencies": {
-    "next": "16.1.6",
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "@nice-digital/design-system": "^5.6.0",
+    "@nice-digital/nds-breadcrumbs": "^4.1.0",
+    "@nice-digital/nds-horizontal-nav": "^4.1.0",
+    "@nice-digital/nds-stacked-nav": "^4.1.0",
+    "@nice-digital/nds-tabs": "^4.1.0",
+    "next": "^15.5.12",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
+    "@types/react": "^18.3.28",
+    "@types/react-dom": "^18.3.7",
     "eslint": "^9",
-    "eslint-config-next": "16.1.6",
+    "eslint-config-next": "^15.5.12",
+    "sass": "^1.97.3",
     "typescript": "^5"
   }
 }
