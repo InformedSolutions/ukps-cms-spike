@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "TINA_PUBLIC_IS_LOCAL=true tinacms dev -c \"next dev\"",
+    "build": "NODE_ENV=production TINA_PUBLIC_IS_LOCAL=true tinacms build --local --skip-cloud-checks -c \"next build\"",
     "start": "next start",
     "lint": "next lint"
   },
@@ -16,10 +16,12 @@
     "@nice-digital/nds-tabs": "^4.1.0",
     "next": "^15.5.12",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "tinacms": "^3.5.0"
   },
   "devDependencies": {
-    "@types/node": "^20",
+    "@tinacms/cli": "^2.1.6",
+    "@types/node": "^20.19.33",
     "@types/react": "^18.3.28",
     "@types/react-dom": "^18.3.7",
     "eslint": "^9",
