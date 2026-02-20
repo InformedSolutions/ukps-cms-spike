@@ -8,6 +8,9 @@ body {
 
 body {
   margin: 0;
+  p {
+    max-width: none;
+  }
 }
 
 .site-header {
