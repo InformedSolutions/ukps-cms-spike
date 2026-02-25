@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Breadcrumb, Breadcrumbs } from "@nice-digital/nds-breadcrumbs";
-import { getAboutSectionBySlug } from "@/app/about-us/about-sections";
 
 type Crumb = {
   href: string;
@@ -35,8 +34,7 @@ function getCrumbs(pathname: string): Crumb[] {
     }
 
     if (segments[0] === "about-us" && index === 1) {
-      const aboutSection = getAboutSectionBySlug(segment);
-      crumbs.push({ href, label: aboutSection?.navLabel ?? humanizeSegment(segment) });
+      crumbs.push({ href, label: humanizeSegment(segment) });
       return;
     }
 
@@ -47,7 +45,7 @@ function getCrumbs(pathname: string): Crumb[] {
 }
 
 export default function SiteBreadcrumbs() {
-  const pathname = usePathname();
+  const pathname = usePathname() || "";
 
   if (pathname === "/") {
     return null;

@@ -1,23 +1,31 @@
-"use client";
+import AboutUsNav from "@/components/about-us-nav";
+import client from "../../../tina/__generated__/client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { StackedNav, StackedNavLink } from "@nice-digital/nds-stacked-nav";
-import {
-  aboutSections,
-  defaultAboutSection,
-  getAboutSectionBySlug,
-} from "./about-sections";
-
-export default function AboutUsLayout({
+export default async function AboutUsLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const pathname = usePathname();
-  const currentSlug = pathname.split("/")[2] || defaultAboutSection.slug;
-  const currentSection =
-    getAboutSectionBySlug(currentSlug) ?? defaultAboutSection;
+  const sectionsResult = await client.queries.aboutSectionConnection();
+  const nodes = (sectionsResult.data.aboutSectionConnection.edges || [])
+    .map((edge) => edge?.node)
+    .filter((node): node is NonNullable<typeof node> => Boolean(node?._sys.filename));
+
+  const sections = nodes
+    .map((node) => {
+      if (!node.navLabel) return null;
+      return {
+        slug: node._sys.filename,
+        navLabel: node.navLabel,
+        order: node.order || 0,
+      };
+    })
+    .filter(
+      (item): item is { slug: string; navLabel: string; order: number } =>
+        Boolean(item)
+    )
+    .sort((a, b) => a.order - b.order)
+    .map(({ slug, navLabel }) => ({ slug, navLabel }));
 
   return (
     <>
@@ -27,18 +35,7 @@ export default function AboutUsLayout({
 
       <div className="about-layout">
         <aside className="about-layout__nav">
-          <StackedNav aria-label="About us navigation" label="About us">
-            {aboutSections.map((section) => (
-              <StackedNavLink
-                destination={`/about-us/${section.slug}`}
-                elementType={Link}
-                isCurrent={section.slug === currentSection.slug}
-                key={section.slug}
-                label={section.navLabel}
-                method="href"
-              />
-            ))}
-          </StackedNav>
+          <AboutUsNav sections={sections} />
         </aside>
 
         <section className="about-layout__content">{children}</section>

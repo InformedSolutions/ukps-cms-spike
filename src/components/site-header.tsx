@@ -15,7 +15,7 @@ const navItems = [
 ];
 
 export default function SiteHeader() {
-  const pathname = usePathname();
+  const pathname = usePathname() || "";
 
   return (
     <header className="site-header" role="banner">
