@@ -8,13 +8,13 @@ import {
   HorizontalNav,
   HorizontalNavLink,
 } from "@nice-digital/nds-horizontal-nav";
+import type { HeaderContent } from "@/payload/defaultSiteChrome";
 
-const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/about-us", label: "About us" },
-];
+type SiteHeaderProps = {
+  content: HeaderContent;
+};
 
-export default function SiteHeader() {
+export default function SiteHeader({ content }: SiteHeaderProps) {
   const pathname = usePathname();
 
   return (
@@ -22,23 +22,23 @@ export default function SiteHeader() {
       <div className="container site-header__top">
         <Link className="site-header__brand" href="/">
           <Image
-            alt="UK PharmaScan logo"
+            alt={content.logo.alt}
             className="site-header__logo"
-            height={82}
+            height={content.logo.height}
             priority
-            src="/uk-pharmascan-logo.png"
-            width={750}
+            src={content.logo.url}
+            width={content.logo.width}
           />
         </Link>
-        <Button to="/login" variant={Button.variants.inverse}>
-          Sign in / Register
+        <Button to={content.cta.href} variant={Button.variants.inverse}>
+          {content.cta.label}
         </Button>
       </div>
 
       <div className="site-header__nav-wrap">
         <div className="container">
           <HorizontalNav aria-label="Main navigation">
-            {navItems.map((item) => {
+            {content.navigation.map((item) => {
               const isCurrent =
                 item.href === "/"
                   ? pathname === "/"

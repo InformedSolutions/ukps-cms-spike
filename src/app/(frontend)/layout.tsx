@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/site-header";
-import SiteBreadcrumbs from "@/components/site-breadcrumbs";
 import SiteFooter from "@/components/site-footer";
-import "./globals.scss";
+import { getFooterContent, getHeaderContent } from "@/lib/site-chrome";
+import "../globals.scss";
 
 export const metadata: Metadata = {
   title: "UK PharmaScan",
@@ -10,22 +10,24 @@ export const metadata: Metadata = {
     "UK PharmaScan prototype built with Next.js and NICE design system.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [headerContent, footerContent] = await Promise.all([
+    getHeaderContent(),
+    getFooterContent(),
+  ]);
+
   return (
     <html lang="en">
       <body>
-        <SiteHeader />
+        <SiteHeader content={headerContent} />
         <main className="site-main">
-          <div className="container">
-            <SiteBreadcrumbs />
-            {children}
-          </div>
+          <div className="container">{children}</div>
         </main>
-        <SiteFooter />
+        <SiteFooter content={footerContent} />
       </body>
     </html>
   );

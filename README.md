@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# nice-prototype
+
+This project is a Next.js App Router site with Payload CMS integrated for content management.
+
+## Requirements
+
+- Node.js `20.19.0` or newer
+- npm `10` or newer
+
+The repo includes an [`.nvmrc`](/home/burtj/Repositories/nice-prototype/.nvmrc) pinned to `20.19.0`.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+nvm use
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` for the site and `http://localhost:3000/admin` for Payload admin.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Payload Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run payload:generate:importmap
+npm run payload:generate:types
+```
 
-## Learn More
+## Supported Stack
 
-To learn more about Next.js, take a look at the following resources:
+- `payload@3.78.0`
+- `@payloadcms/next@3.78.0`
+- `next@15.4.11`
+- `react@19.1.1`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Payload uses a local SQLite database at `payload.db` by default.
+- After switching Node versions, rerun `npm install` so native modules and the lockfile state match the supported runtime.

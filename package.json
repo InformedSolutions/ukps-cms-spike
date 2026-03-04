@@ -2,11 +2,20 @@
   "name": "nice-prototype",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20.19.0",
+    "npm": ">=10"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "payload": "payload",
+    "payload:generate:importmap": "payload generate:importmap",
+    "payload:generate:types": "payload generate:types",
+    "payload:seed": "node --import tsx scripts/payload-seed.mts",
+    "payload:backfill-drafts": "node --import tsx scripts/backfill-page-drafts.mts"
   },
   "dependencies": {
     "@nice-digital/design-system": "^5.6.0",
@@ -14,17 +23,24 @@
     "@nice-digital/nds-horizontal-nav": "^4.1.0",
     "@nice-digital/nds-stacked-nav": "^4.1.0",
     "@nice-digital/nds-tabs": "^4.1.0",
-    "next": "^15.5.12",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "@payloadcms/db-sqlite": "^3.78.0",
+    "@payloadcms/next": "^3.78.0",
+    "@payloadcms/richtext-lexical": "^3.78.0",
+    "graphql": "^16.13.0",
+    "next": "15.4.11",
+    "payload": "^3.78.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
     "@types/node": "^20",
-    "@types/react": "^18.3.28",
-    "@types/react-dom": "^18.3.7",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
     "eslint": "^9",
-    "eslint-config-next": "^15.5.12",
+    "eslint-config-next": "15.4.11",
     "sass": "^1.97.3",
+    "tsx": "^4.20.6",
     "typescript": "^5"
   }
 }
